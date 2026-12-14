@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.neeto/neetorecord",
+  "title": "NeetoRecord",
+  "description": "Search recordings by title or transcript, read chapters, and organize videos in NeetoRecord.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.neeto.com/neetorecord/mcp",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/neetozone/media-kit/0199a92c6449d8bbe0cd8aa4ddbd79119ca469c7/logos/product_logo/neetoRecord/neetoRecord_favicon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1600x1600"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://connect.neetorecord.com/mcp/messages"
+    }
+  ]
+}

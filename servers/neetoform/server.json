@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.neeto/neetoform",
+  "title": "NeetoForm",
+  "description": "Build, preview, and publish forms, review submissions, and track form performance in NeetoForm.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.neeto.com/neetoform/mcp",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/neetozone/media-kit/0199a92c6449d8bbe0cd8aa4ddbd79119ca469c7/logos/product_logo/neetoForm/neetoForm_favicon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1600x1600"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://connect.neetoform.com/mcp/messages"
+    }
+  ]
+}
