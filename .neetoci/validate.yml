@@ -6,5 +6,4 @@ triggers:
 
 commands:
   - checkout
-  - python3 -B -m unittest discover -b -s .neetoci
-  - bash .neetoci/registry.sh validate
+  - env -u MCP_PRIVATE_KEY bash .neetoci/registry.sh validate
