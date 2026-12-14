@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.neeto/neetocal",
+  "title": "NeetoCal",
+  "description": "Find open slots, schedule or reschedule bookings, and manage meeting availability in NeetoCal.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.neeto.com/neetocal/mcp",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/neetozone/media-kit/0199a92c6449d8bbe0cd8aa4ddbd79119ca469c7/logos/product_logo/%20neetoCal/neetoCal_favicon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1600x1600"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://connect.neetocal.com/mcp/messages"
+    }
+  ]
+}
