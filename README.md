@@ -40,6 +40,5 @@ failed job to pick up pending releases. Removing a file leaves its listing intac
    publish run includes **all** missing listings.
 2. Supply the 64-character Ed25519 hex seed as the NeetoCI environment variable
    `MCP_PRIVATE_KEY` only in trusted publishing jobs. NeetoCI project and global
-   variables also reach PR jobs. The validation command unsets the key, but PR
-   authors can change that command. Keep the key out of shared settings unless
+   variables also reach PR jobs. Keep the key out of shared settings unless
    everyone who can run code in the project is trusted to publish.

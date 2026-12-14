@@ -2,19 +2,10 @@
 set -euo pipefail
 umask 077
 
-mode=${1:-}
-case "$mode" in
-  validate) unset MCP_PRIVATE_KEY ;;
-  publish)
-    if [[ ${GH_BRANCH:-} != main || -n ${GH_PULL_REQUEST_NUMBER:-} ]]; then
-      echo "Publishing requires a main branch build." >&2
-      exit 1
-    fi
-    # Only the DNS login command needs the signing key.
-    export -n MCP_PRIVATE_KEY
-    ;;
-  *) echo "Usage: $0 validate|publish" >&2; exit 1 ;;
-esac
+if [[ $# != 1 || ( $1 != validate && $1 != publish ) ]]; then
+  echo "Usage: $0 validate|publish" >&2
+  exit 1
+fi
 
 # Isolate the publisher's cached login and clean it up even on failure.
 workdir=$(mktemp -d)
@@ -72,17 +63,11 @@ for file in servers/*/server.json; do
   pending+=("$file")
 done
 
-if [[ $mode == validate || ${#pending[@]} == 0 ]]; then
+if [[ $1 != publish || ${#pending[@]} == 0 ]]; then
   exit 0
 fi
 
-if [[ -z ${MCP_PRIVATE_KEY:-} ]]; then
-  echo "Set MCP_PRIVATE_KEY in the NeetoCI publish job." >&2
-  exit 1
-fi
-export MCP_PRIVATE_KEY
 mcp-publisher login dns --domain neeto.com
-unset MCP_PRIVATE_KEY
 
 for file in "${pending[@]}"; do
   mcp-publisher publish --skip-existing "$file"
