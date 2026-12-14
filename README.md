@@ -1,17 +1,23 @@
 # Neeto MCP Registry
 
-This repository contains Neeto's server configurations for the [Official MCP Registry](https://registry.modelcontextprotocol.io/).
+This repository contains Neeto’s listings for the [Official MCP Registry](https://registry.modelcontextprotocol.io/).
 
-Each product has a `servers/<product>/server.json` file. The directory name matches the part of the Registry name after `com.neeto/`. For example, [NeetoForm](servers/neetoform/server.json) uses `com.neeto/neetoform`.
+## Add or update a listing
 
-## Validate configurations
+1. Create or edit `servers/<product>/server.json`. Use [NeetoForm](servers/neetoform/server.json) as an example. Its folder is `neetoform` and its Registry name is `com.neeto/neetoform`.
+2. If the listing is already published, increase its version. For example, change `1.0.0` to `1.0.1` for a description fix.
+3. Open a pull request. NeetoCI checks all listings and flags any changes that need a version bump.
 
-Install [mcp-publisher](https://github.com/modelcontextprotocol/registry/releases/latest) and run this command from the repository root. Validation sends the public metadata to the Registry without publishing it.
+When a `server.json` change lands on `main`, NeetoCI publishes all new and updated listings, skips unchanged ones, and verifies each published version.
+
+Deleting a file leaves the public listing in place.
+
+## Check a listing locally
+
+Install [mcp-publisher](https://github.com/modelcontextprotocol/registry/releases/latest) and run this command from the repository root with your product’s file path.
 
 ```sh
-(
-  for file in servers/*/server.json; do
-    mcp-publisher validate "$file" || exit 1
-  done
-)
+mcp-publisher validate servers/neetoform/server.json
 ```
+
+This checks the listing without publishing it.
