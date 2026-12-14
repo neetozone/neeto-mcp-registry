@@ -6,4 +6,4 @@ triggers:
 
 commands:
   - checkout
-  - env -u MCP_PRIVATE_KEY bash .neetoci/registry.sh validate
+  - bash .neetoci/registry.sh validate
