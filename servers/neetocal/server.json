@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.neeto/neetocal",
   "title": "NeetoCal",
-  "description": "Find open slots, schedule or reschedule bookings, and manage meeting availability in NeetoCal.",
-  "version": "1.0.0",
+  "description": "Book, reschedule and manage meetings, scheduling links and availability in your NeetoCal workspace.",
+  "version": "1.0.1",
   "websiteUrl": "https://www.neeto.com/neetocal/mcp",
   "icons": [
     {

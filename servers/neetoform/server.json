@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.neeto/neetoform",
   "title": "NeetoForm",
-  "description": "Build, preview, and publish forms, review submissions, and track form performance in NeetoForm.",
+  "description": "Search your forms, read the answers people submitted, and manage who can access them in NeetoForm.",
   "version": "1.0.0",
   "websiteUrl": "https://www.neeto.com/neetoform/mcp",
   "icons": [
