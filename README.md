@@ -6,7 +6,7 @@ This repository contains Neeto’s listings for the [Official MCP Registry](http
 
 1. Create or edit `servers/<product>/server.json`. Use [NeetoForm](servers/neetoform/server.json) as an example. Its folder is `neetoform` and its Registry name is `com.neeto/neetoform`.
 2. If the listing is already published, increase its version. For example, change `1.0.0` to `1.0.1` for a description fix.
-3. Open a pull request. NeetoCI checks all listings and flags any changes that need a version bump.
+3. Raise a PR. NeetoCI checks all listings and flags any changes that need a version bump.
 
 When a `server.json` change lands on `main`, NeetoCI publishes all new and updated listings, skips unchanged ones, and verifies each published version.
 
