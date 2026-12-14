@@ -1,0 +1,13 @@
+version: v1.0
+plan: standard-1
+
+triggers:
+  - event: branch
+    branch_name: main
+
+paths:
+  - servers/*/server.json
+
+commands:
+  - checkout
+  - bash .neetoci/registry.sh publish

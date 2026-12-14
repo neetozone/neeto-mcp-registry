@@ -1,0 +1,10 @@
+version: v1.0
+plan: standard-1
+
+triggers:
+  - event: pull_request
+
+commands:
+  - checkout
+  - python3 -B -m unittest discover -b -s .neetoci
+  - bash .neetoci/registry.sh validate
