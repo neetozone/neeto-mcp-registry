@@ -3,7 +3,12 @@
   "name": "com.neeto/neetorecord",
   "title": "NeetoRecord",
   "description": "Search NeetoRecord videos by speech or title, read transcripts, capture frames, and manage folders.",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "repository": {
+    "url": "https://github.com/neetozone/neeto-mcp-registry",
+    "source": "github",
+    "subfolder": "servers/neetorecord"
+  },
   "websiteUrl": "https://www.neeto.com/neetorecord/mcp",
   "icons": [
     {

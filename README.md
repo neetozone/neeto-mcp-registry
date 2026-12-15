@@ -1,23 +1,35 @@
-# Neeto MCP Registry
+# Neeto MCP servers
 
-This repository contains Neeto’s listings for the [Official MCP Registry](https://registry.modelcontextprotocol.io/).
+Connect your AI assistant to a Neeto workspace using the Model Context Protocol (MCP). Neeto hosts each server, so you can connect without cloning this repository or running a server locally.
 
-## Add or update a listing
+## Connect a product
 
-1. Create or edit `servers/<product>/server.json`. Use [NeetoForm](servers/neetoform/server.json) as an example. Its folder is `neetoform` and its Registry name is `com.neeto/neetoform`.
-2. If the listing is already published, increase its version. For example, change `1.0.0` to `1.0.1` for a description fix.
-3. Raise a PR. NeetoCI checks all listings and flags any changes that need a version bump.
+Choose a product for setup instructions and example prompts. If your client supports remote MCP servers, you can also copy the server URL directly into its settings.
 
-When a `server.json` change lands on `main`, NeetoCI publishes all new and updated listings, skips unchanged ones, and verifies each published version.
+| Setup guide | What you can do | Server URL |
+| --- | --- | --- |
+| [NeetoCal](servers/neetocal) | Check availability and reschedule bookings | `https://connect.neetocal.com/mcp/messages` |
+| [NeetoDesk](servers/neetodesk) | Triage tickets and draft replies | `https://connect.neetodesk.com/mcp/messages` |
+| [NeetoForm](servers/neetoform) | Find forms and summarize submissions | `https://connect.neetoform.com/mcp/messages` |
+| [NeetoInvoice](servers/neetoinvoice) | Track time and invoice clients | `https://connect.neetoinvoice.com/mcp/messages` |
+| [NeetoKB](servers/neetokb) | Search, draft, and publish articles | `https://connect.neetokb.com/mcp/messages` |
+| [NeetoRecord](servers/neetorecord) | Find recordings and read transcripts | `https://connect.neetorecord.com/mcp/messages` |
 
-Deleting a file leaves the public listing in place.
+Use **Streamable HTTP** and sign in with **OAuth**. Keep the server URL as shown. You choose your workspace during sign-in. For a read-only connection, leave **Create and update** and **Delete** unchecked.
 
-## Check a listing locally
+## Maintain a registry listing
 
-Install [mcp-publisher](https://github.com/modelcontextprotocol/registry/releases/latest) and run this command from the repository root with your product’s file path.
+Each product folder contains a setup guide and a `server.json` manifest for the [Official MCP Registry](https://registry.modelcontextprotocol.io/).
 
-```sh
-mcp-publisher validate servers/neetoform/server.json
-```
+1. Create or update `servers/<product>/README.md` and `servers/<product>/server.json`. Link new products in the table above.
+2. Match the manifest's `name` and `repository.subfolder` to its folder. For example, [NeetoForm](servers/neetoform/server.json) uses `com.neeto/neetoform` and `servers/neetoform`.
+3. If you change a published manifest, increase its version. A documentation-only change needs no version bump.
+4. Install [mcp-publisher](https://github.com/modelcontextprotocol/registry/releases/latest) and validate the manifest from the repository root. This command does not publish anything.
 
-This checks the listing without publishing it.
+   ```sh
+   mcp-publisher validate servers/neetoform/server.json
+   ```
+
+5. Open a pull request. When a manifest changes, NeetoCI validates all listings and checks their versions against the registry.
+
+After a manifest change reaches `main`, NeetoCI publishes new and updated listings, skips unchanged ones, and verifies each published version. Deleting a file leaves its public listing in place.

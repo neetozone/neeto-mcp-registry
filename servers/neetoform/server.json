@@ -3,7 +3,12 @@
   "name": "com.neeto/neetoform",
   "title": "NeetoForm",
   "description": "Search your forms, read the answers people submitted, and manage who can access them in NeetoForm.",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "repository": {
+    "url": "https://github.com/neetozone/neeto-mcp-registry",
+    "source": "github",
+    "subfolder": "servers/neetoform"
+  },
   "websiteUrl": "https://www.neeto.com/neetoform/mcp",
   "icons": [
     {
