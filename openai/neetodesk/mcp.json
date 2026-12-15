@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "neetodesk": {
+      "type": "streamable-http",
+      "url": "https://connect.neetodesk.com/mcp/messages",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://connect.neetodesk.com/mcp/oauth/authorize",
+            "tokenUrl": "https://connect.neetodesk.com/mcp/oauth/token",
+            "resource": "https://connect.neetodesk.com/mcp/messages",
+            "defaultScopes": [
+              "read",
+              "write",
+              "delete",
+              "offline_access"
+            ],
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
+    }
+  }
+}
