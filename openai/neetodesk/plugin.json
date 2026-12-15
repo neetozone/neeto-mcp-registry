@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "neetodesk",
+  "version": "1.0.0",
+  "description": "Find, summarize, answer and update the support tickets in your NeetoDesk workspace.",
+  "author": {
+    "name": "Neeto",
+    "email": "support@neetodesk.com",
+    "url": "https://www.neeto.com/neetodesk"
+  },
+  "homepage": "https://www.neeto.com/neetodesk/mcp",
+  "keywords": [
+    "help desk",
+    "customer support",
+    "support tickets",
+    "draft replies",
+    "customers",
+    "support reports"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "NeetoDesk",
+        "shortDescription": "Manage your support tickets",
+        "longDescription": "NeetoDesk lets ChatGPT work with the support tickets in your NeetoDesk workspace. Find the tickets that need attention, catch up on a long conversation, prepare a reply for review, or update a ticket, in the same conversation where you are already working.\n\nWhat you can do:\n- Find: list tickets by status, priority, agent, customer, tag or date, and search subjects and conversations.\n- Understand: read a ticket with its replies, internal notes and attachments.\n- Reply: save a draft for an agent to review, or add a reply or an internal note.\n- Update: create tickets, and change their status, priority, category, tags, agent or group.\n- Manage: look up and add customers, and manage ticket fields and team members.\n- Measure: see ticket, agent, group and satisfaction survey reports for a date range.\n\nWho it is for: support teams who answer their customers in NeetoDesk.\n\nHow access works: you sign in with your NeetoDesk account and choose the workspace and permissions (Read, Create and update, Delete). ChatGPT then acts as you and sees only the tickets you can see.\n\nLimitations: replies are emailed to the customer only when you ask for that. Creating or updating a ticket can trigger your workspace's own notifications and automation rules. It cannot update or delete customers, or read drafts back. Moving a ticket to trash, deleting a ticket field and deactivating a team member affect your real workspace.",
+        "developerName": "Neeto",
+        "category": "Business & Operations",
+        "capabilities": [],
+        "websiteURL": "https://www.neeto.com/neetodesk/mcp",
+        "supportURL": "https://www.neeto.com/support",
+        "privacyPolicyURL": "https://neetodesk.com/legal/privacy-policy",
+        "termsOfServiceURL": "https://neetodesk.com/legal/terms-of-service",
+        "defaultPrompt": [
+          "Show my urgent open tickets",
+          "Summarize my latest ticket",
+          "Draft a reply to my latest ticket"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the urgent tickets in the workspace. Prompt: \"Show the urgent tickets in my NeetoDesk workspace.\"",
+              "prompt": "Show the urgent tickets in my NeetoDesk workspace.",
+              "tools_triggered": "ListTickets",
+              "expected_behavior": "Calls ListTickets with the urgent priority and replies with one ticket: number 7, Charged twice for the November invoice, from alex@example.com."
+            },
+            {
+              "description": "Find a ticket by what the customer wrote. Prompt: \"Which NeetoDesk ticket is about inviting a colleague?\"",
+              "prompt": "Which NeetoDesk ticket is about inviting a colleague?",
+              "tools_triggered": "search",
+              "expected_behavior": "Calls search and replies with ticket 9, How do I add a teammate?, from Sam. ChatGPT may search more than once, use ListTickets, or read the ticket as well."
+            },
+            {
+              "description": "Summarize a ticket's conversation, including its internal note. Prompt: \"Summarize NeetoDesk ticket 8. What is the problem, and what workaround does the internal note give?\"",
+              "prompt": "Summarize NeetoDesk ticket 8. What is the problem, and what workaround does the internal note give?",
+              "tools_triggered": "search, fetch",
+              "expected_behavior": "Finds ticket 8 and reads its conversation. Replies that Priya's CSV export of the November monthly report stops at 80% and gives an empty file, that exports over 5,000 rows time out, and that the workaround is to split the date range into two halves. ChatGPT may read the ticket with GetTicket and ListTicketComments instead of search and fetch."
+            },
+            {
+              "description": "Save a draft reply for an agent to review. Prompt: \"Save a draft reply on NeetoDesk ticket 7. Apologize for the duplicate charge and say we are checking it with our billing team. Do not send it.\"",
+              "prompt": "Save a draft reply on NeetoDesk ticket 7. Apologize for the duplicate charge and say we are checking it with our billing team. Do not send it.",
+              "tools_triggered": "CreateTicketDraft",
+              "expected_behavior": "Calls CreateTicketDraft on ticket 7, after asking for confirmation if ChatGPT requires it. Replies that the draft is saved and was not sent. The draft appears in the reply box of ticket 7 for the signed-in agent. Running it again replaces the draft. ChatGPT may read the ticket first. This needs the Create and update permission on the NeetoDesk consent screen."
+            },
+            {
+              "description": "Change a ticket's priority. Prompt: \"Set the priority of NeetoDesk ticket 9 to medium.\"",
+              "prompt": "Set the priority of NeetoDesk ticket 9 to medium.",
+              "tools_triggered": "UpdateTicket",
+              "expected_behavior": "Calls UpdateTicket on ticket 9 with the medium priority, after asking for confirmation if ChatGPT requires it. Replies that the priority of ticket 9 is now medium. Running it again gives the same result. ChatGPT may read the ticket first with GetTicket. This needs the Create and update permission on the NeetoDesk consent screen."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General advice about customer support. Prompt: \"What are good ways to reduce first response time in customer support?\"",
+              "prompt": "What are good ways to reduce first response time in customer support?"
+            },
+            {
+              "description": "A request about a different help desk product. Prompt: \"Show me my open Zendesk tickets.\"",
+              "prompt": "Show me my open Zendesk tickets."
+            },
+            {
+              "description": "A general writing request with no workspace action. Prompt: \"Write a short, friendly template for apologizing to a customer about a late delivery.\"",
+              "prompt": "Write a short, friendly template for apologizing to a customer about a late delivery."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First public release of NeetoDesk for ChatGPT and Codex."
+      }
+    }
+  }
+}
