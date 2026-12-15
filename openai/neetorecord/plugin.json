@@ -60,10 +60,10 @@
               "expected_behavior": "Finds the recording and reads its transcript. Replies that weekly active users were 12,400, up 3%; activation rose from 31% to 34%; Oliver Smith owns the mobile funnel fix and Sam Smith owns the localization estimate. ChatGPT may find the recording with ListRecordings or search instead, and may also call GetActionItems."
             },
             {
-              "description": "Describe what a recording shows on screen at a given moment. Prompt: \"What is on screen 30 seconds into my NeetoRecord recording Release 4.2 Overview of Acme Analytics?\"",
-              "prompt": "What is on screen 30 seconds into my NeetoRecord recording Release 4.2 Overview of Acme Analytics?",
+              "description": "Describe what a recording shows on screen at a given moment. Prompt: \"Look at the frame 30 seconds into my NeetoRecord recording Release 4.2 Overview of Acme Analytics. What does the timer in the corner read, and what colours are the vertical bars from left to right? Answer in one sentence.\"",
+              "prompt": "Look at the frame 30 seconds into my NeetoRecord recording Release 4.2 Overview of Acme Analytics. What does the timer in the corner read, and what colours are the vertical bars from left to right? Answer in one sentence.",
               "tools_triggered": "SearchRecordingsByTitle, GetScreenshot",
-              "expected_behavior": "Finds the recording and calls GetScreenshot at 30 seconds. Replies that the frame is a colour test pattern with vertical bars in red, green, yellow, blue, magenta and cyan, and a timer reading 00:00:30 in the top left corner. ChatGPT may find the recording with ListRecordings or search instead."
+              "expected_behavior": "Finds the recording and calls GetScreenshot at 30 seconds. Replies that the timer reads 00:00:30 and the bars are red, green, yellow, blue, magenta and cyan. ChatGPT may find the recording with ListRecordings or search instead."
             },
             {
               "description": "Add a tag to a recording. Prompt: \"Add the tag reviewed to my NeetoRecord recording Release 4.2 Overview of Acme Analytics. Keep its existing tags.\"",
