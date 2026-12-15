@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "neetocal",
+  "version": "1.0.0",
+  "description": "Book, reschedule and manage meetings, scheduling links and availability in your NeetoCal workspace.",
+  "author": {
+    "name": "Neeto",
+    "email": "support@neetocal.com",
+    "url": "https://www.neeto.com/neetocal"
+  },
+  "homepage": "https://www.neeto.com/neetocal/mcp",
+  "keywords": [
+    "scheduling",
+    "calendar",
+    "meetings",
+    "bookings",
+    "availability",
+    "appointments"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "NeetoCal",
+        "shortDescription": "Schedule and manage meetings",
+        "longDescription": "NeetoCal lets ChatGPT work with your NeetoCal scheduling workspace. Ask about your schedule, find open slots, book a meeting for a client, reschedule or cancel a booking, or find a time when several teammates are free, in the same conversation where you are already working.\n\nWhat you can do:\n- Meetings: find, create, update and delete scheduling links, see their open slots and create single-use booking links.\n- Bookings: find, count, create, reschedule, cancel, approve or reject bookings, change their host and set a meeting outcome.\n- Availability: read and update working-hour schedules and date-specific availability, and see workspace holidays.\n- Team: list team members and find common free times.\n- Settings: manage meeting templates, outcomes, add-on services, discount codes, blocked emails and automation rules, and read packages and payments.\n\nWho it is for: NeetoCal admins, hosts and team members who manage meetings and bookings.\n\nHow access works: you sign in with your NeetoCal account and choose the workspace and permissions (Read, Create and update, Delete). ChatGPT then acts as you and sees only what your role allows.\n\nLimitations: holidays are read-only, packages cannot be created or changed, automation rules cannot be updated, and payments can be recorded only as UPI or cash. Creating a booking or inviting a team member sends the usual emails and calendar invites to real people.",
+        "developerName": "Neeto",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://www.neeto.com/neetocal/mcp",
+        "supportURL": "https://www.neeto.com/support",
+        "privacyPolicyURL": "https://neetocal.com/legal/privacy-policy",
+        "termsOfServiceURL": "https://neetocal.com/legal/terms-of-service",
+        "defaultPrompt": [
+          "What meetings do I have tomorrow?",
+          "Find a free 30-minute slot for me next week",
+          "Which bookings are waiting for my approval?"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the workspace's scheduling links. Prompt: \"Which meeting links do we have in NeetoCal, and who hosts each one?\"",
+              "prompt": "Which meeting links do we have in NeetoCal, and who hosts each one?",
+              "tools_triggered": "ListMeetings",
+              "expected_behavior": "Calls ListMeetings and replies with the workspace's scheduling links, including Product demo, each hosted by OpenAI MCP Review."
+            },
+            {
+              "description": "Find open booking slots for a meeting. Prompt: \"When is the Product demo meeting free next week? Show times in America/New_York.\"",
+              "prompt": "When is the Product demo meeting free next week? Show times in America/New_York.",
+              "tools_triggered": "ListMeetings, ListMeetingSlots",
+              "expected_behavior": "Finds the Product demo meeting and calls ListMeetingSlots in the America/New_York time zone. Replies with the open times for next week's weekdays. Nothing is booked."
+            },
+            {
+              "description": "Count bookings in a given month, grouped by host. Prompt: \"How many NeetoCal bookings do we have in February 2027, by host?\"",
+              "prompt": "How many NeetoCal bookings do we have in February 2027, by host?",
+              "tools_triggered": "CountBookings",
+              "expected_behavior": "Calls CountBookings for February 2027 grouped by host and replies that OpenAI MCP Review has 3 bookings."
+            },
+            {
+              "description": "Book a meeting for a client. Prompt: \"Book the Product demo meeting for Jane Reviewer (jane.reviewer@example.com) at the first open slot on Wednesday of next week, in America/New_York.\"",
+              "prompt": "Book the Product demo meeting for Jane Reviewer (jane.reviewer@example.com) at the first open slot on Wednesday of next week, in America/New_York.",
+              "tools_triggered": "ListMeetings, ListMeetingSlots, CreateBooking",
+              "expected_behavior": "Finds the Product demo meeting and its open slots for Wednesday of next week, then calls CreateBooking for the first open slot, after asking for confirmation if ChatGPT requires it. Replies with the booked date and time. The booking appears under Bookings > Upcoming in NeetoCal."
+            },
+            {
+              "description": "Reschedule an existing booking. Prompt: \"Priya Sample has a Product demo booking in February 2027. Move it to the first open slot on the weekday after its current date.\"",
+              "prompt": "Priya Sample has a Product demo booking in February 2027. Move it to the first open slot on the weekday after its current date.",
+              "tools_triggered": "ListBookings, ListMeetingSlots, UpdateBooking",
+              "expected_behavior": "Finds Priya Sample's booking with ListBookings, checks the open slots on the weekday after the booking's current date with ListMeetingSlots, then calls UpdateBooking to reschedule it, after asking for confirmation if ChatGPT requires it. Replies with the new date and time. The exact date depends on where the booking was before the test."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A general calendar question that needs no NeetoCal data. Prompt: \"What day of the week is 1 January 2030?\"",
+              "prompt": "What day of the week is 1 January 2030?"
+            },
+            {
+              "description": "A request about a different scheduling product. Prompt: \"Show me my upcoming Calendly events.\"",
+              "prompt": "Show me my upcoming Calendly events."
+            },
+            {
+              "description": "A general writing request with no workspace action. Prompt: \"Write a short email inviting a client to a product demo.\"",
+              "prompt": "Write a short email inviting a client to a product demo."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First public release of NeetoCal for ChatGPT and Codex."
+      }
+    }
+  }
+}
