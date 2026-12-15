@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "app-6a848d82f1508191a96883d7eac68b4a",
+  "version": "1.0.0",
+  "description": "Find, read and organize the screen recordings in your NeetoRecord workspace.",
+  "author": {
+    "name": "Neeto",
+    "email": "support@neetorecord.com",
+    "url": "https://www.neeto.com/neetorecord"
+  },
+  "homepage": "https://www.neeto.com/neetorecord/mcp",
+  "keywords": [
+    "screen recording",
+    "video",
+    "transcripts",
+    "recordings",
+    "chapters",
+    "action items"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "NeetoRecord",
+        "shortDescription": "Manage your screen recordings",
+        "longDescription": "NeetoRecord lets ChatGPT work with the screen recordings in your NeetoRecord workspace. Find a video by its title or by what someone said in it, get a summary from its transcript, look at what was on screen at a given moment, or keep recordings organized, in the same conversation where you are already working.\n\nWhat you can do:\n- Find: list recordings, and search them by title or by the words spoken in them.\n- Understand: read transcripts, chapters and action items, and capture a still frame at any timestamp.\n- Organize: rename recordings, edit their summary and tags, create folders and move recordings into them.\n- Share: get share links and embed codes, add call-to-action buttons and create recording requests.\n- Measure: see views and other analytics for a recording or the whole workspace.\n- Generate: start transcript, chapter, action item and MP4 generation.\n\nWho it is for: NeetoRecord users and teams who record, share and look back at screen recordings.\n\nHow access works: you sign in with your NeetoRecord account and choose the workspace and permissions (Read, Create and update, Delete). ChatGPT then acts as you and sees only the recordings you can see.\n\nLimitations: it cannot record your screen or edit video. Uploading an MP4 depends on your workspace and on a client that can send files. Transcripts hold only spoken words. Deleting a recording and inviting a team member affect your real workspace.",
+        "developerName": "Neeto",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://www.neeto.com/neetorecord/mcp",
+        "supportURL": "https://www.neeto.com/support",
+        "privacyPolicyURL": "https://neetorecord.com/legal/privacy-policy",
+        "termsOfServiceURL": "https://neetorecord.com/legal/terms-of-service",
+        "defaultPrompt": [
+          "List my most recent recordings",
+          "Find recordings that mention onboarding",
+          "Summarize my latest recording"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the workspace's recordings. Prompt: \"List the recordings in my NeetoRecord workspace with their lengths.\"",
+              "prompt": "List the recordings in my NeetoRecord workspace with their lengths.",
+              "tools_triggered": "ListRecordings",
+              "expected_behavior": "Calls ListRecordings and replies with the workspace's recordings, including Weekly Metrics Review Summary (about 2 min 50 s), Release 4.2 Overview of Acme Analytics (about 2 min 24 s) and NeetoRecord MCP Plugin Walkthrough (about 7 min 33 s)."
+            },
+            {
+              "description": "Find a recording by what was said in it. Prompt: \"Which of my NeetoRecord recordings talks about churn?\"",
+              "prompt": "Which of my NeetoRecord recordings talks about churn?",
+              "tools_triggered": "SearchRecordingsByTranscript",
+              "expected_behavior": "Calls SearchRecordingsByTranscript for churn and replies with one recording, Weekly Metrics Review Summary."
+            },
+            {
+              "description": "Answer questions from a recording's transcript. Prompt: \"In my NeetoRecord recording Weekly Metrics Review Summary, what were the weekly active users and the activation rate, and who owns each action item?\"",
+              "prompt": "In my NeetoRecord recording Weekly Metrics Review Summary, what were the weekly active users and the activation rate, and who owns each action item?",
+              "tools_triggered": "SearchRecordingsByTitle, GetTranscript",
+              "expected_behavior": "Finds the recording and reads its transcript. Replies that weekly active users were 12,400, up 3%; activation rose from 31% to 34%; Oliver Smith owns the mobile funnel fix and Sam Smith owns the localization estimate. ChatGPT may find the recording with ListRecordings or search instead, and may also call GetActionItems."
+            },
+            {
+              "description": "Describe what a recording shows on screen at a given moment. Prompt: \"What is on screen 30 seconds into my NeetoRecord recording Release 4.2 Overview of Acme Analytics?\"",
+              "prompt": "What is on screen 30 seconds into my NeetoRecord recording Release 4.2 Overview of Acme Analytics?",
+              "tools_triggered": "SearchRecordingsByTitle, GetScreenshot",
+              "expected_behavior": "Finds the recording and calls GetScreenshot at 30 seconds. Replies that the frame is a colour test pattern with vertical bars in red, green, yellow, blue, magenta and cyan, and a timer reading 00:00:30 in the top left corner. ChatGPT may find the recording with ListRecordings or search instead."
+            },
+            {
+              "description": "Add a tag to a recording. Prompt: \"Add the tag reviewed to my NeetoRecord recording Release 4.2 Overview of Acme Analytics. Keep its existing tags.\"",
+              "prompt": "Add the tag reviewed to my NeetoRecord recording Release 4.2 Overview of Acme Analytics. Keep its existing tags.",
+              "tools_triggered": "SearchRecordingsByTitle, GetRecording, UpdateRecording",
+              "expected_behavior": "Finds the recording and its current tags, then calls UpdateRecording, after asking for confirmation if ChatGPT requires it. Replies that the recording now has the tags demo and reviewed. Running it again gives the same result. ChatGPT may find the recording with ListRecordings or search instead. This needs the Create and update permission on the NeetoRecord consent screen."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General advice about screen recording software. Prompt: \"What should I look for when choosing screen recording software?\"",
+              "prompt": "What should I look for when choosing screen recording software?"
+            },
+            {
+              "description": "A request about a different recording product. Prompt: \"Show me my latest Loom videos.\"",
+              "prompt": "Show me my latest Loom videos."
+            },
+            {
+              "description": "A general writing request with no workspace action. Prompt: \"Write a 30-second script for a product demo video.\"",
+              "prompt": "Write a 30-second script for a product demo video."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First public release of NeetoRecord for ChatGPT and Codex."
+      }
+    }
+  }
+}
