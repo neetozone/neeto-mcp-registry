@@ -44,3 +44,18 @@ Each product folder contains a setup guide and a `server.json` manifest for the 
 5. Open a pull request. When a manifest changes, NeetoCI validates all listings and checks their versions against the registry.
 
 After a manifest change reaches `main`, NeetoCI publishes new and updated listings, skips unchanged ones, and verifies each published version. Deleting a file leaves its public listing in place.
+
+## Maintain a ChatGPT plugin
+
+`openai/<product>` holds the plugin package for the ChatGPT and Codex directory: `plugin.json` (listing text and review test cases), `mcp.json` (server URL and OAuth settings) and `assets/`.
+
+1. Edit the files and increase `version` in `plugin.json`.
+2. Build the ZIP from the product folder:
+
+   ```sh
+   cd openai/neetocal && zip -qrX ../../neetocal-openai-plugin.zip plugin.json mcp.json assets
+   ```
+
+3. Upload the ZIP to the product's plugin on the [OpenAI Platform](https://platform.openai.com/plugins) and submit it for review. NeetoCI does not publish these packages.
+
+Keep reviewer sign-in details out of this repository. Enter them only on the OpenAI Platform.
