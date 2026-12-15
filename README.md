@@ -15,7 +15,18 @@ Choose a product for setup instructions and example prompts. If your client supp
 | [NeetoKB](servers/neetokb) | Search, draft, and publish articles | `https://connect.neetokb.com/mcp/messages` |
 | [NeetoRecord](servers/neetorecord) | Find recordings and read transcripts | `https://connect.neetorecord.com/mcp/messages` |
 
-Use **Streamable HTTP** and sign in with **OAuth**. Keep the server URL as shown. You choose your workspace during sign-in. For a read-only connection, leave **Create and update** and **Delete** unchecked.
+## Choose how to connect
+
+All six servers use **Streamable HTTP**. Use the URL above as written, even if your workspace has a different subdomain.
+
+| Authentication | When to use it | Clients covered in the product guides |
+| --- | --- | --- |
+| OAuth | Sign in as yourself and choose what the assistant can do within your role. | Claude, ChatGPT, Claude Code, Codex, Cursor, VS Code |
+| Workspace API key | Run automation that needs access to the entire workspace. | Claude Code, Codex, Cursor, VS Code |
+
+For read-only access, use OAuth and leave **Create and update** and **Delete** unchecked. A workspace API key skips individual role checks. Keep it out of chats, shared configuration files, and commits.
+
+Open a product guide above for API key instructions, client configuration examples, and sample prompts.
 
 ## Maintain a registry listing
 
