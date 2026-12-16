@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "neetoform": {
+      "type": "streamable-http",
+      "url": "https://connect.neetoform.com/mcp/messages",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://connect.neetoform.com/mcp/oauth/authorize",
+            "tokenUrl": "https://connect.neetoform.com/mcp/oauth/token",
+            "resource": "https://connect.neetoform.com/mcp/messages",
+            "defaultScopes": [
+              "read",
+              "write",
+              "delete",
+              "offline_access"
+            ],
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
+    }
+  }
+}
