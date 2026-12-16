@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "neetoform",
+  "version": "1.0.0",
+  "description": "Build forms, read and summarize responses, and check form insights in your NeetoForm workspace.",
+  "author": {
+    "name": "Neeto",
+    "email": "support@neetoform.com",
+    "url": "https://www.neeto.com/neetoform"
+  },
+  "homepage": "https://www.neeto.com/neetoform/mcp",
+  "keywords": [
+    "form builder",
+    "surveys",
+    "form responses",
+    "feedback",
+    "lead capture",
+    "form insights"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "NeetoForm",
+        "shortDescription": "Build forms and read responses",
+        "longDescription": "NeetoForm lets ChatGPT work with the forms in your NeetoForm workspace. Build a form by describing it, see how it looks, and turn the answers people submit into a summary, in the same conversation where you are already working.\n\nWhat you can do:\n- Find: list your forms and search them by title.\n- Understand: read a form's questions and the answers people submitted, filtered by date or text.\n- Measure: see visits, starts, completed submissions and completion rate for a date range.\n- Build: create a form, add and reorder questions, set up logic and themes, then publish it.\n- Preview: see the form inside the chat, as respondents see it.\n- Manage: control who can open a form, share it, and manage team members.\n\nWho it is for: teams who use NeetoForm to run surveys, collect feedback and capture leads.\n\nHow access works: you sign in with your NeetoForm account and choose the workspace and permissions (Read, Create and update, Delete). ChatGPT then acts as you and sees only the forms you can see.\n\nLimitations: new forms and question changes stay in a draft until you publish them. Some actions email real people, such as sending form invitations, sending a copy of a response, or inviting a team member. Publishing a form, changing its public link, and deleting forms or responses affect your real workspace.",
+        "developerName": "Neeto",
+        "category": "Business & Operations",
+        "capabilities": [],
+        "websiteURL": "https://www.neeto.com/neetoform/mcp",
+        "supportURL": "https://www.neeto.com/support",
+        "privacyPolicyURL": "https://neetoform.com/legal/privacy-policy",
+        "termsOfServiceURL": "https://neetoform.com/legal/terms-of-service",
+        "defaultPrompt": [
+          "Show my forms",
+          "Summarize my latest form responses",
+          "Create a customer feedback form"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read a form's questions. Prompt: \"What questions does my NeetoForm client feedback survey ask?\"",
+              "prompt": "What questions does my NeetoForm client feedback survey ask?",
+              "tools_triggered": "search, fetch",
+              "expected_behavior": "Finds the Client feedback survey form and reads it. Replies with its seven questions: which service was used, how they like the service (1 to 10), service quality (1 to 6 stars), whether expectations were met, how likely they are to recommend, whether they were happy overall, and what could be improved. ChatGPT may use ListForms or ListQuestions instead of search and fetch."
+            },
+            {
+              "description": "Summarize the responses to a form. Prompt: \"Summarize the responses to my NeetoForm client feedback survey. What do unhappy clients complain about?\"",
+              "prompt": "Summarize the responses to my NeetoForm client feedback survey. What do unhappy clients complain about?",
+              "tools_triggered": "search, ListSubmissions",
+              "expected_behavior": "Finds the form and reads its five submissions. Replies that three clients were happy and two were not, and that both unhappy clients bought a product and complained about slow delivery. They ask for faster delivery, delay updates and a tracking link. ChatGPT may find the form with ListForms instead of search."
+            },
+            {
+              "description": "Show a form inside the conversation. Prompt: \"Use NeetoForm's Preview Form tool to show my client feedback survey.\"",
+              "prompt": "Use NeetoForm's Preview Form tool to show my client feedback survey.",
+              "tools_triggered": "search, PreviewForm",
+              "expected_behavior": "Finds the form and calls PreviewForm. The Client Feedback form appears inside the chat, with its questions and Submit button. Nothing in the workspace changes. ChatGPT may find the form with ListForms instead of search."
+            },
+            {
+              "description": "Check how a form is performing. Prompt: \"How many people submitted my NeetoForm client feedback survey, and what is its completion rate?\"",
+              "prompt": "How many people submitted my NeetoForm client feedback survey, and what is its completion rate?",
+              "tools_triggered": "search, GetFormInsights",
+              "expected_behavior": "Finds the form and calls GetFormInsights. Replies with five completed submissions and the completion rate the tool returns. The visit and start counts can be higher than five, because opening the form counts as a visit. ChatGPT may find the form with ListForms instead of search."
+            },
+            {
+              "description": "Create a draft form from a description. Prompt: \"Create a NeetoForm draft called Team lunch RSVP. Ask for a name, an email address, and whether they can come. Do not publish it.\"",
+              "prompt": "Create a NeetoForm draft called Team lunch RSVP. Ask for a name, an email address, and whether they can come. Do not publish it.",
+              "tools_triggered": "CreateForm, ListQuestionKinds, AddQuestions",
+              "expected_behavior": "Calls CreateForm and then AddQuestions, after asking for confirmation if ChatGPT requires it. Replies that the Team lunch RSVP form was created as a draft with three questions and was not published. Running it again creates another draft with the same name. ChatGPT may add the questions one at a time with AddQuestion, and may show the draft with PreviewForm. This needs the Create and update permission on the NeetoForm consent screen."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General advice about writing surveys. Prompt: \"What makes a good customer satisfaction survey question?\"",
+              "prompt": "What makes a good customer satisfaction survey question?"
+            },
+            {
+              "description": "A request about a different form product. Prompt: \"Show me the responses to my Google Forms quiz.\"",
+              "prompt": "Show me the responses to my Google Forms quiz."
+            },
+            {
+              "description": "A general writing request with no workspace action. Prompt: \"Write a short, friendly email asking customers for feedback.\"",
+              "prompt": "Write a short, friendly email asking customers for feedback."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First public release of NeetoForm for ChatGPT and Codex."
+      }
+    }
+  }
+}
