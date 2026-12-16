@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "neetokb": {
+      "type": "streamable-http",
+      "url": "https://connect.neetokb.com/mcp/messages",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://connect.neetokb.com/mcp/oauth/authorize",
+            "tokenUrl": "https://connect.neetokb.com/mcp/oauth/token",
+            "resource": "https://connect.neetokb.com/mcp/messages",
+            "defaultScopes": [
+              "read",
+              "write",
+              "delete",
+              "offline_access"
+            ],
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
+    }
+  }
+}

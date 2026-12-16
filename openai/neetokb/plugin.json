@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "neetokb",
+  "version": "1.0.0",
+  "description": "Search, write, update and organize the help articles in your NeetoKB knowledge base.",
+  "author": {
+    "name": "Neeto",
+    "email": "support@neetokb.com",
+    "url": "https://www.neeto.com/neetokb"
+  },
+  "homepage": "https://www.neeto.com/neetokb/mcp",
+  "keywords": [
+    "knowledge base",
+    "help center",
+    "help articles",
+    "documentation",
+    "drafts",
+    "self-service support"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "NeetoKB",
+        "shortDescription": "Manage your help articles",
+        "longDescription": "NeetoKB lets ChatGPT work with the help articles in your NeetoKB knowledge base. Find an answer, draft a new article, or bring an old one up to date, in the same conversation where you are already working.\n\nWhat you can do:\n- Find: search published articles, and list articles by state or category.\n- Understand: read an article in full and see its earlier versions.\n- Write: create a draft, update an article, and publish or schedule it.\n- Organize: manage categories, tags, related articles and redirections.\n- Measure: see visits, popular searches, and searches that found nothing.\n- Manage: update themes, site settings and team members.\n\nWho it is for: teams who publish their help center or internal documentation in NeetoKB.\n\nHow access works: you sign in with your NeetoKB account and choose the workspace and permissions (Read, Create and update, Delete). ChatGPT then acts as you and can do only what your role allows.\n\nLimitations: new articles are saved as drafts unless you ask to publish them. Published articles can be read by visitors to your knowledge base site, unless their category is private. Publishing, changing site settings, and deleting articles or categories affect your real knowledge base.",
+        "developerName": "Neeto",
+        "category": "Business & Operations",
+        "capabilities": [],
+        "websiteURL": "https://www.neeto.com/neetokb/mcp",
+        "supportURL": "https://www.neeto.com/support",
+        "privacyPolicyURL": "https://neetokb.com/legal/privacy-policy",
+        "termsOfServiceURL": "https://neetokb.com/legal/terms-of-service",
+        "defaultPrompt": [
+          "Show my draft articles",
+          "Find articles about passwords",
+          "Draft a help article for my customers"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the articles that are not published yet. Prompt: \"Which articles in my NeetoKB are still drafts?\"",
+              "prompt": "Which articles in my NeetoKB are still drafts?",
+              "tools_triggered": "ListArticles",
+              "expected_behavior": "Calls ListArticles with the draft state. The replied list includes Export your data. It can also include drafts that an earlier run of test 4 created."
+            },
+            {
+              "description": "Answer a question from a published article. Prompt: \"According to my NeetoKB, how long does a password reset link work?\"",
+              "prompt": "According to my NeetoKB, how long does a password reset link work?",
+              "tools_triggered": "search, fetch",
+              "expected_behavior": "Finds the article Reset your password and reads it. Replies that the link works for 30 minutes and that a new one can be requested after that. ChatGPT may use SearchArticles and GetArticle instead of search and fetch."
+            },
+            {
+              "description": "Summarize an article's steps. Prompt: \"Summarize the steps in my NeetoKB article about inviting a teammate.\"",
+              "prompt": "Summarize the steps in my NeetoKB article about inviting a teammate.",
+              "tools_triggered": "search, fetch",
+              "expected_behavior": "Finds the article Invite a teammate and reads it. Replies with its steps: open Team members in Settings, enter the teammate's email address and pick a role, then send the invitation. ChatGPT may number them as three or four steps. ChatGPT may use SearchArticles and GetArticle instead of search and fetch."
+            },
+            {
+              "description": "Create a draft article. Prompt: \"Create a NeetoKB draft article called Change your email address in the Account category. Explain that people can change it from their profile page. Do not publish it.\"",
+              "prompt": "Create a NeetoKB draft article called Change your email address in the Account category. Explain that people can change it from their profile page. Do not publish it.",
+              "tools_triggered": "CreateArticle",
+              "expected_behavior": "Calls CreateArticle with the draft state, after asking for confirmation if ChatGPT requires it. Replies that the draft was created in the Account category and was not published. If a draft from an earlier run exists, NeetoKB may give the new one a different address or report that the address is taken. ChatGPT may call ListCategories first. This needs the Create and update permission on the NeetoKB consent screen."
+            },
+            {
+              "description": "Tag an article. Prompt: \"Add the tag security to my NeetoKB article Reset your password.\"",
+              "prompt": "Add the tag security to my NeetoKB article Reset your password.",
+              "tools_triggered": "UpdateArticle",
+              "expected_behavior": "Calls UpdateArticle on Reset your password with the security tag, after asking for confirmation if ChatGPT requires it. Replies that the article now has the tag. The article stays published and its text does not change. Running it again gives the same result. ChatGPT may read the article first. This needs the Create and update permission on the NeetoKB consent screen."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General advice about writing documentation. Prompt: \"What makes a help article easy to follow?\"",
+              "prompt": "What makes a help article easy to follow?"
+            },
+            {
+              "description": "A request about a different documentation product. Prompt: \"Find the onboarding page in my Notion workspace.\"",
+              "prompt": "Find the onboarding page in my Notion workspace."
+            },
+            {
+              "description": "A general writing request with no workspace action. Prompt: \"Explain in two sentences what single sign-on is.\"",
+              "prompt": "Explain in two sentences what single sign-on is."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First public release of NeetoKB for ChatGPT and Codex."
+      }
+    }
+  }
+}
