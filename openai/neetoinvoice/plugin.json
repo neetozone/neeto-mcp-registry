@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "neetoinvoice",
+  "version": "1.0.0",
+  "description": "Track time, bill clients, and check timesheets and PTO in your NeetoInvoice workspace.",
+  "author": {
+    "name": "Neeto",
+    "email": "support@neetoinvoice.com",
+    "url": "https://www.neeto.com/neetoinvoice"
+  },
+  "homepage": "https://www.neeto.com/neetoinvoice/mcp",
+  "keywords": [
+    "time tracking",
+    "invoicing",
+    "timesheets",
+    "clients",
+    "projects",
+    "PTO"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "NeetoInvoice",
+        "shortDescription": "Track time and bill clients",
+        "longDescription": "NeetoInvoice lets ChatGPT work with the time and invoices in your NeetoInvoice workspace. Log your hours by describing what you did, see what a client still owes, or turn unbilled time into an invoice, in the same conversation where you are already working.\n\nWhat you can do:\n- Log time: add, correct or delete time entries on your projects.\n- Bill: create an invoice from unbilled time or services, and email it to the client's recipients.\n- Track: list invoices by client, status or date, and see what is overdue.\n- Report: see timesheets, missing days, monthly PTO and payroll days.\n- Organize: manage clients, recipients, projects and project members.\n- Manage: invite team members and update their roles.\n\nWho it is for: agencies, consultants and teams who track time and bill clients in NeetoInvoice.\n\nHow access works: you sign in with your NeetoInvoice account and choose the workspace and permissions (Read, Create and update, Delete). ChatGPT then acts as you and can do only what your role allows.\n\nLimitations: NeetoInvoice cannot take payments, issue refunds or transfer money from ChatGPT. Sending an invoice and inviting a team member email real people. Time that is already on an invoice cannot be changed or deleted.",
+        "developerName": "Neeto",
+        "category": "Business & Operations",
+        "capabilities": [],
+        "websiteURL": "https://www.neeto.com/neetoinvoice/mcp",
+        "supportURL": "https://www.neeto.com/support",
+        "privacyPolicyURL": "https://neetoinvoice.com/legal/privacy-policy",
+        "termsOfServiceURL": "https://neetoinvoice.com/legal/terms-of-service",
+        "defaultPrompt": [
+          "Show my overdue invoices",
+          "How many hours did I log this week?",
+          "Log 2 hours to one of my projects"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "See what a client owes. Prompt: \"Which invoices has Acme Studio not paid yet in NeetoInvoice, and how much is due?\"",
+              "prompt": "Which invoices has Acme Studio not paid yet in NeetoInvoice, and how much is due?",
+              "tools_triggered": "ListClients, ListInvoices",
+              "expected_behavior": "Finds the client Acme Studio and lists its invoices. Replies that invoice ACME-001 is unpaid, with 1,200 due. ChatGPT may call ListInvoices without looking up the client first."
+            },
+            {
+              "description": "Read a project and its tasks. Prompt: \"What tasks can I log time to on my Website redesign project in NeetoInvoice?\"",
+              "prompt": "What tasks can I log time to on my Website redesign project in NeetoInvoice?",
+              "tools_triggered": "ListProjects",
+              "expected_behavior": "Finds the Website redesign project. Replies with its tasks, which include Design and Development. ChatGPT may also call GetProject."
+            },
+            {
+              "description": "Total the hours logged in a date range. Prompt: \"How many hours were logged in NeetoInvoice from 1 December to 4 December 2026, and on which tasks?\"",
+              "prompt": "How many hours were logged in NeetoInvoice from 1 December to 4 December 2026, and on which tasks?",
+              "tools_triggered": "TimesheetSummary",
+              "expected_behavior": "Calls TimesheetSummary for 2026-12-01 to 2026-12-04. Replies with 12 hours on the Website redesign project: 7 on Design and 5 on Development."
+            },
+            {
+              "description": "Log time to a project. Prompt: \"Log 2 hours in NeetoInvoice for 10 December 2026 on the Design task of my Website redesign project, with the note Homepage wireframes.\"",
+              "prompt": "Log 2 hours in NeetoInvoice for 10 December 2026 on the Design task of my Website redesign project, with the note Homepage wireframes.",
+              "tools_triggered": "ListProjects, CreateTimeEntry",
+              "expected_behavior": "Finds the project and calls CreateTimeEntry, after asking for confirmation if ChatGPT requires it. Replies that 2 hours were logged on 10 December 2026. Running it again adds another entry. This needs the Create and update permission on the NeetoInvoice consent screen."
+            },
+            {
+              "description": "Create an invoice without emailing it. Prompt: \"Create a NeetoInvoice invoice for Harbor Cafe for one service, Menu design, for 300. Pick an invoice number that is not used yet, and do not email it.\"",
+              "prompt": "Create a NeetoInvoice invoice for Harbor Cafe for one service, Menu design, for 300. Pick an invoice number that is not used yet, and do not email it.",
+              "tools_triggered": "ListClients, ListInvoices, CreateInvoice",
+              "expected_behavior": "Finds the client Harbor Cafe and calls CreateInvoice with one service line of 300 and send_email off, after asking for confirmation if ChatGPT requires it. Replies with the new invoice number and says that nothing was emailed. The total can show as 0 for a few seconds while the invoice is generated. Running it again creates another invoice. This needs the Create and update permission on the NeetoInvoice consent screen."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General advice about billing. Prompt: \"What should a freelancer include on an invoice?\"",
+              "prompt": "What should a freelancer include on an invoice?"
+            },
+            {
+              "description": "A request about a different accounting product. Prompt: \"Show me my unpaid invoices in QuickBooks.\"",
+              "prompt": "Show me my unpaid invoices in QuickBooks."
+            },
+            {
+              "description": "A general calculation with no workspace action. Prompt: \"If I work 6.5 hours a day for 4 days, how many hours is that?\"",
+              "prompt": "If I work 6.5 hours a day for 4 days, how many hours is that?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First public release of NeetoInvoice for ChatGPT and Codex."
+      }
+    }
+  }
+}
